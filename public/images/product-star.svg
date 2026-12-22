@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#fff4e6"/>
+      <stop offset="100%" stop-color="#ffe0c2"/>
+    </radialGradient>
+    <linearGradient id="frame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="50%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#c2410c"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#fed7aa" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#fb923c" stop-opacity="0.22"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="22" stdDeviation="16" flood-color="#9a3412" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="415" rx="250" ry="26" fill="#9a3412" opacity="0.12"/>
+  <g filter="url(#shadow)">
+    <!-- Temples -->
+    <path d="M130 265 L235 215 Q255 208 265 225" fill="none" stroke="#ea580c" stroke-width="14" stroke-linecap="round"/>
+    <path d="M670 265 L565 215 Q545 208 535 225" fill="none" stroke="#ea580c" stroke-width="14" stroke-linecap="round"/>
+    <!-- Left cat-eye -->
+    <path d="M125 245 Q115 210 165 222 Q285 235 345 255 Q365 345 280 365 Q165 375 125 245 Z" fill="url(#lens)" stroke="url(#frame)" stroke-width="20" stroke-linejoin="round"/>
+    <!-- Right cat-eye -->
+    <path d="M675 245 Q685 210 635 222 Q515 235 455 255 Q435 345 520 365 Q635 375 675 245 Z" fill="url(#lens)" stroke="url(#frame)" stroke-width="20" stroke-linejoin="round"/>
+    <!-- Bridge -->
+    <path d="M342 268 Q400 242 458 268" fill="none" stroke="url(#frame)" stroke-width="18" stroke-linecap="round"/>
+    <!-- Highlights -->
+    <path d="M168 250 L215 335" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.55"/>
+    <path d="M510 250 L557 335" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.55"/>
+    <!-- Star accents -->
+    <circle cx="152" cy="240" r="6" fill="#fde047"/>
+    <circle cx="648" cy="240" r="6" fill="#fde047"/>
+  </g>
+</svg>

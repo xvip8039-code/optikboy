@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="rbg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#faf5eb"/>
+      <stop offset="100%" stop-color="#eadfce"/>
+    </radialGradient>
+    <linearGradient id="rlens" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d97706" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#78350f" stop-opacity="0.86"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fcd34d"/>
+      <stop offset="50%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+    <filter id="rshadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="22" stdDeviation="16" flood-color="#1f2937" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#rbg)"/>
+  <ellipse cx="400" cy="420" rx="250" ry="26" fill="#1f2937" opacity="0.14"/>
+  <g filter="url(#rshadow)">
+    <!-- Temples -->
+    <path d="M135 280 L230 220 Q255 208 270 225" fill="none" stroke="url(#gold)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M665 280 L570 220 Q545 208 530 225" fill="none" stroke="url(#gold)" stroke-width="10" stroke-linecap="round"/>
+    <!-- Left round lens + dark/gold rim -->
+    <circle cx="255" cy="300" r="105" fill="url(#rlens)" stroke="#1f2937" stroke-width="18"/>
+    <circle cx="255" cy="300" r="96" fill="none" stroke="url(#gold)" stroke-width="4"/>
+    <!-- Right round lens + dark/gold rim -->
+    <circle cx="545" cy="300" r="105" fill="url(#rlens)" stroke="#1f2937" stroke-width="18"/>
+    <circle cx="545" cy="300" r="96" fill="none" stroke="url(#gold)" stroke-width="4"/>
+    <!-- Gold bridge -->
+    <path d="M356 284 Q400 256 444 284" fill="none" stroke="url(#gold)" stroke-width="12" stroke-linecap="round"/>
+    <!-- Lens shine -->
+    <path d="M195 255 L245 345" stroke="#fef3c7" stroke-width="10" stroke-linecap="round" opacity="0.4"/>
+    <path d="M485 255 L535 345" stroke="#fef3c7" stroke-width="10" stroke-linecap="round" opacity="0.4"/>
+  </g>
+</svg>

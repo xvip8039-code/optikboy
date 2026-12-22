@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%"><stop offset="0%" stop-color="#fff7ed"/><stop offset="100%" stop-color="#fed7aa"/></radialGradient>
+    <linearGradient id="lens" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#f97316" stop-opacity="0.88"/><stop offset="100%" stop-color="#9a3412" stop-opacity="0.92"/></linearGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="22" stdDeviation="16" flood-color="#9a3412" flood-opacity="0.26"/></filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="430" rx="260" ry="26" fill="#9a3412" opacity="0.14"/>
+  <g filter="url(#sh)">
+    <path d="M115 245 L220 198" fill="none" stroke="#ea580c" stroke-width="12" stroke-linecap="round"/>
+    <path d="M685 245 L580 198" fill="none" stroke="#ea580c" stroke-width="12" stroke-linecap="round"/>
+    <path d="M120 245 Q240 210 365 245 Q372 375 260 390 Q135 385 120 245 Z" fill="url(#lens)" stroke="#c2410c" stroke-width="14" stroke-linejoin="round"/>
+    <path d="M680 245 Q560 210 435 245 Q428 375 540 390 Q665 385 680 245 Z" fill="url(#lens)" stroke="#c2410c" stroke-width="14" stroke-linejoin="round"/>
+    <path d="M355 248 Q400 228 445 248" fill="none" stroke="#c2410c" stroke-width="12" stroke-linecap="round"/>
+    <path d="M335 224 L465 224" stroke="#c2410c" stroke-width="8" stroke-linecap="round"/>
+    <path d="M170 265 L230 355" stroke="#ffedd5" stroke-width="10" stroke-linecap="round" opacity="0.45"/>
+    <path d="M485 265 L545 355" stroke="#ffedd5" stroke-width="10" stroke-linecap="round" opacity="0.45"/>
+  </g>
+</svg>
