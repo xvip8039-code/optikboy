@@ -1,4 +1,4 @@
-// Umumiy holat: til, rejim, qishki/yangi yil rejimi, kurs, server auth, sevimlilar
+// Umumiy holat: til, rejim, qishki/yangi yil rejimi, kurs, auth, sevimlilar
 import { createContext, useContext, useEffect, useState } from 'react';
 import { translations } from '../i18n/translations';
 import { config } from '../data/config';
@@ -10,7 +10,7 @@ export function AppProvider({ children }) {
   const [lang, setLang] = useStorage('pg-lang', 'uz');
   const [theme, setTheme] = useStorage('pg-theme', window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   const [snow, setSnow] = useStorage('pg-snow', true);
-  const [auth, setAuth] = useState(false);
+  const [auth, setAuth] = useStorage('pg-auth', false);
   const [authChecked, setAuthChecked] = useState(false);
   const [favorites, setFavorites] = useStorage('pg-favorites', []);
   const toggleFavorite = (id) => setFavorites((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
@@ -21,10 +21,13 @@ export function AppProvider({ children }) {
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
   useEffect(() => {
     fetch('/api/auth/me', { credentials: 'same-origin' })
-      .then((r) => setAuth(r.ok))
-      .catch(() => setAuth(false))
+      .then((r) => {
+        if (r.ok) setAuth(true);
+        else if (r.status === 401) setAuth(false);
+      })
+      .catch(() => { /* lokal vite rejimida localStorage saqlanadi */ })
       .finally(() => setAuthChecked(true));
-  }, []);
+  }, [setAuth]);
   useEffect(() => {
     fetch('https://cbu.uz/uz/arkhiv-kursov-valyut/json/USD/')
       .then((r) => r.json())

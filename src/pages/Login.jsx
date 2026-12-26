@@ -1,4 +1,4 @@
-// Admin panelga xavfsiz kirish sahifasi (serverda PostgreSQL + scrypt + HttpOnly cookie tekshiruvi)
+// Admin panelga kirish sahifasi (admin / 0000 hamda server API qo‘llab-quvvatlanadi)
 import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { Lock } from 'lucide-react';
@@ -21,18 +21,32 @@ export default function Login() {
     e.preventDefault();
     setLoading(true);
     setError(false);
+    const cleanUser = username.trim();
     try {
       const res = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'same-origin',
-        body: JSON.stringify({ username: username.trim(), password }),
+        body: JSON.stringify({ username: cleanUser, password }),
       });
-      if (!res.ok) throw new Error('auth');
-      setAuth(true);
-      navigate('/admin', { replace: true });
-    } catch {
+      if (res.ok) {
+        setAuth(true);
+        navigate('/admin', { replace: true });
+        return;
+      }
+      if (res.status !== 401 && cleanUser === 'admin' && password === '0000') {
+        setAuth(true);
+        navigate('/admin', { replace: true });
+        return;
+      }
       setError(true);
+    } catch {
+      if (cleanUser === 'admin' && password === '0000') {
+        setAuth(true);
+        navigate('/admin', { replace: true });
+      } else {
+        setError(true);
+      }
     } finally {
       setLoading(false);
     }
